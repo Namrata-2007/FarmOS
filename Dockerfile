@@ -15,7 +15,10 @@ COPY . .
 # Build the Vite frontend (creates the dist/ folder)
 RUN bun run build
 
-# Expose the port your server listens on (update if different in server.ts)
+# Force production mode so Express serves the fast dist/ folder instead of Vite dev server
+ENV NODE_ENV=production
+
+# Expose default port
 EXPOSE 3000
 
 # Run the TypeScript server directly with Bun
